@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10234f">
+  <title>Riskho Trinovan | Portfolio</title>
+  <style>
+    :root{
+      --navy:#10234f; --navy2:#183568; --gold:#f2c94c;
+      --ink:#202938; --muted:#687386; --paper:#f5f7fb; --white:#fff;
+      --line:#e4e8f0; --shadow:0 12px 34px rgba(16,35,79,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.6}
+    a{color:inherit}
+    button,input,select,textarea{font:inherit}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(16,35,79,.97);color:white;box-shadow:0 3px 18px rgba(0,0,0,.12)}
+    .nav-wrap{max-width:1120px;margin:auto;padding:0 22px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-weight:800;letter-spacing:.2px;font-size:1.08rem;white-space:nowrap}
+    .brand span{color:var(--gold)}
+    .nav{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+    .nav button{border:0;background:transparent;color:#dce4f5;padding:10px 13px;border-radius:9px;cursor:pointer;font-weight:650}
+    .nav button:hover,.nav button.active{background:rgba(255,255,255,.13);color:#fff}
+    main{max-width:1120px;margin:34px auto;padding:0 22px 70px}
+    .tab{display:none;animation:fade .22s ease}.tab.active{display:block}
+    @keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .hero{background:var(--navy);color:white;border-radius:22px;padding:clamp(26px,5vw,58px);display:grid;grid-template-columns:1.5fr .8fr;gap:30px;align-items:center;box-shadow:var(--shadow);overflow:hidden;position:relative}
+    .hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(242,201,76,.25);border-radius:50%;right:-90px;top:-120px}
+    .eyebrow{color:var(--gold);font-size:.82rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;margin:12px 0 16px;letter-spacing:-1.7px}
+    .hero p{max-width:620px;color:#dbe3f2;font-size:1.05rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:10px;padding:11px 17px;font-weight:750;cursor:pointer;transition:.2s}
+    .btn.primary{background:var(--gold);color:var(--navy)}
+    .btn.secondary{border:1px solid rgba(255,255,255,.35);color:white;background:transparent}
+    .btn.dark{background:var(--navy);color:white}.btn.outline{border:1px solid var(--line);background:white;color:var(--navy)}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .portrait-wrap{display:flex;justify-content:center;position:relative;z-index:1}
+    .portrait{width:min(260px,65vw);aspect-ratio:1;border-radius:50%;border:6px solid rgba(242,201,76,.9);background:#e9edf5;display:grid;place-items:center;overflow:hidden;color:var(--navy);font-size:4rem;font-weight:800}
+    .portrait img{width:100%;height:100%;object-fit:cover}
+    .photo-edit{display:block;text-align:center;margin-top:12px;color:#dbe3f2;font-size:.82rem;cursor:pointer}
+    .photo-edit input{display:none}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:38px 0 18px}
+    h2{font-size:1.65rem;color:var(--navy);margin:0;letter-spacing:-.5px}
+    .sub{color:var(--muted);margin:5px 0 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 18px rgba(16,35,79,.035)}
+    .card h3{margin:8px 0;color:var(--navy);font-size:1.08rem}
+    .card p{margin:0;color:var(--muted)}
+    .icon{width:38px;height:38px;border-radius:11px;background:#fff5cf;color:var(--navy);display:grid;place-items:center;font-weight:900}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .info-list{list-style:none;margin:14px 0 0;padding:0}
+    .info-list li{padding:11px 0;border-bottom:1px solid var(--line)}
+    .info-list li:last-child{border:0}
+    .info-list strong{display:block;color:var(--navy)}
+    .pill{display:inline-block;background:#eef2fa;color:var(--navy);border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:750;margin:4px 4px 0 0}
+    .page-title{margin:8px 0 5px;font-size:2rem;color:var(--navy)}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0}
+    .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .course{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;cursor:pointer;box-shadow:0 4px 15px rgba(16,35,79,.035);transition:.18s}
+    .course:hover,.course.selected{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}
+    .course-code{font-size:.76rem;color:var(--muted);font-weight:750;letter-spacing:.6px}
+    .course-name{display:block;color:var(--navy);font-weight:800;margin-top:7px}
+    .course-count{font-size:.8rem;color:var(--muted);margin-top:9px}
+    .task-list{display:grid;gap:12px;margin-top:18px}
+    .task{background:white;border:1px solid var(--line);border-radius:13px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .task h3{font-size:1rem;color:var(--navy);margin:0 0 3px}
+    .task p{margin:0;color:var(--muted);font-size:.88rem}
+    .task-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .empty{background:white;border:1px dashed #cbd3e1;border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(9,20,43,.58);z-index:40;display:none;align-items:center;justify-content:center;padding:18px}
+    .modal-backdrop.show{display:flex}
+    .modal{background:white;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:25px;box-shadow:0 25px 80px rgba(0,0,0,.25)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .modal-head h2{font-size:1.35rem}
+    .close{border:0;background:#eef1f6;border-radius:9px;width:36px;height:36px;cursor:pointer;font-size:1.2rem}
+    label{display:block;color:var(--navy);font-weight:750;font-size:.9rem;margin:13px 0 6px}
+    input,select,textarea{width:100%;border:1px solid #d9dfeb;border-radius:9px;padding:11px 12px;background:white;color:var(--ink)}
+    input:focus,select:focus,textarea:focus{outline:2px solid rgba(242,201,76,.55);border-color:#d2a91e}
+    .hint{font-size:.8rem;color:var(--muted);margin:7px 0 0}
+    .notice{background:#fff8df;border-left:4px solid var(--gold);padding:13px 15px;border-radius:8px;color:#65521a;font-size:.88rem;margin-top:20px}
+    .footer{text-align:center;color:var(--muted);font-size:.85rem;padding:25px 0 0}
+    .link{color:var(--navy);font-weight:750;text-decoration:none}.link:hover{text-decoration:underline}
+    @media(max-width:760px){
+      .nav-wrap{align-items:flex-start;flex-direction:column;padding:13px 18px;gap:8px}
+      .nav{justify-content:flex-start;width:100%;overflow-x:auto;flex-wrap:nowrap}
+      .nav button{white-space:nowrap;padding:9px 11px}
+      main{margin-top:20px;padding:0 15px 50px}
+      .hero{grid-template-columns:1fr;text-align:center;padding:28px 22px}
+      .hero p{margin-left:auto;margin-right:auto}.actions{justify-content:center}
+      .portrait-wrap{grid-row:1}
+      .grid,.course-grid{grid-template-columns:1fr 1fr}
+      .split{grid-template-columns:1fr}
+    }
+    @media(max-width:460px){.grid,.course-grid{grid-template-columns:1fr}.task{align-items:flex-start;flex-direction:column}.task-actions{width:100%}.task-actions .btn{flex:1}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="nav-wrap">
+    <div class="brand">RISKHO<span>.</span></div>
+    <nav class="nav" aria-label="Navigasi utama">
+      <button class="active" data-tab="home">Home</button>
+      <button data-tab="about">About</button>
+      <button data-tab="portfolio">Portfolio</button>
+      <button data-tab="tasks">Tugas Kuliah</button>
+      <button data-tab="contact">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="tab active">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Personal Portfolio</div>
+        <h1>Riskho<br>Trinovan.</h1>
+        <p>Pelajar dan individu yang tertarik pada manajemen, bisnis, akuntansi, fotografi, serta pemanfaatan teknologi digital untuk menghasilkan karya dan solusi yang bermanfaat.</p>
+        <div class="actions">
+          <button class="btn primary" onclick="showTab('portfolio')">Lihat Portfolio</button>
+          <a class="btn secondary" href="https://www.linkedin.com/in/riskho-trinovan-892463406/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <div>
+          <div class="portrait" id="portrait"><span>RT</span></div>
+          <label class="photo-edit">＋ Pasang foto profil <input id="profilePhoto" type="file" accept="image/*"></label>
+        </div>
+      </div>
+    </div>
+    <div class="section-head"><div><h2>Fokus & Minat</h2><p class="sub">Area yang sedang dipelajari dan dikembangkan.</p></div></div>
+    <div class="grid">
+      <article class="card"><div class="icon">M</div><h3>Manajemen & Bisnis</h3><p>Ketertarikan pada pengelolaan usaha, analisis peluang, pengambilan keputusan, dan strategi bisnis.</p></article>
+      <article class="card"><div class="icon">A</div><h3>Akuntansi</h3><p>Memahami dasar pencatatan dan informasi keuangan sebagai pendukung pengambilan keputusan.</p></article>
+      <article class="card"><div class="icon">✦</div><h3>Kreativitas Digital</h3><p>Fotografi, dokumentasi, pembuatan konten, dan eksplorasi teknologi AI.</p></article>
+    </div>
+  </section>
+
+  <section id="about" class="tab">
+    <div class="eyebrow">Get to know me</div><h1 class="page-title">About Me</h1>
+    <p class="sub">Perjalanan pendidikan, pengalaman, dan kompetensi.</p>
+    <div class="split" style="margin-top:22px">
+      <article class="card">
+        <h3>Latar Belakang Pendidikan</h3>
+        <ul class="info-list">
+          <li><strong>SMK Yadika 10</strong>Jurusan Perbankan</li>
+          <li><strong>Bidang studi yang diminati</strong>Manajemen, bisnis, dan akuntansi</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Pengalaman</h3>
+        <ul class="info-list">
+          <li><strong>Praktik Kerja Lapangan</strong>Kantor perpajakan</li>
+          <li><strong>Tim Publikasi & Dokumentasi</strong>SMK Yadika 10</li>
+          <li><strong>Fotografi</strong>Dokumentasi berbagai kegiatan dan acara</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Pelatihan & Kompetensi</h3>
+        <p>Pelatihan <strong>Klaster Pelaksanaan Penyediaan Informasi Akuntansi Keuangan</strong> dengan hasil dinyatakan kompeten.</p>
+      </article>
+      <article class="card">
+        <h3>Kompetensi & Minat</h3>
+        <span class="pill">Dasar Perbankan</span><span class="pill">Informasi Akuntansi</span><span class="pill">Fotografi</span><span class="pill">Dokumentasi</span><span class="pill">Konten Digital</span><span class="pill">Manajemen Bisnis</span>
+      </article>
+    </div>
+    <div class="notice">Bagian profil ini disusun dari informasi yang pernah dibagikan. Silakan periksa kembali nama lembaga, tahun, dan detail pengalaman sebelum website dipublikasikan.</div>
+  </section>
+
+  <section id="portfolio" class="tab">
+    <div class="eyebrow">Selected work</div><h1 class="page-title">Portfolio</h1>
+    <p class="sub">Beberapa bidang pengalaman dan proyek yang dapat dikembangkan menjadi dokumentasi karya.</p>
+    <div class="grid" style="margin-top:22px">
+      <article class="card"><div class="icon">📷</div><h3>Photography & Event Documentation</h3><p>Pengalaman mengambil foto berbagai objek dan membantu dokumentasi kegiatan/acara.</p><p style="margin-top:13px"><span class="pill">Photography</span><span class="pill">Event</span></p></article>
+      <article class="card"><div class="icon">▤</div><h3>Accounting & Administration</h3><p>Pengalaman belajar bidang perbankan dan praktik kerja di lingkungan perpajakan.</p><p style="margin-top:13px"><span class="pill">Accounting</span><span class="pill">Administration</span></p></article>
+      <article class="card"><div class="icon">✧</div><h3>Digital Content Exploration</h3><p>Eksplorasi pembuatan konten digital dengan dukungan teknologi dan AI.</p><p style="margin-top:13px"><span class="pill">Content</span><span class="pill">AI Tools</span></p></article>
+    </div>
+    <div class="notice">Tambahkan foto hasil karya, tautan proyek, atau deskripsi proyek nyata di sini. Hindari mengunggah foto/dokumen orang lain tanpa izin.</div>
+  </section>
+
+  <section id="tasks" class="tab">
+    <div class="eyebrow">Academic archive</div><h1 class="page-title">Tugas Kuliah</h1>
+    <p class="sub">Pilih mata kuliah untuk melihat daftar tugas berdasarkan pertemuan.</p>
+    <div class="toolbar">
+      <div><strong id="courseSummary">9 mata kuliah</strong><div class="sub" style="font-size:.88rem">Semester Ganjil 2026/2027</div></div>
+      <button class="btn dark" onclick="openModal()">＋ Tambah Tugas</button>
+    </div>
+    <div class="course-grid" id="courseGrid"></div>
+    <div class="section-head"><div><h2 id="taskHeading">Semua Tugas</h2><p class="sub" id="taskSub">Pilih mata kuliah di atas untuk menyaring tugas.</p></div><button class="btn outline" onclick="selectCourse(null)">Tampilkan Semua</button></div>
+    <div class="task-list" id="taskList"><div class="empty">Belum ada tugas yang ditambahkan.</div></div>
+    <div class="notice"><strong>Catatan penyimpanan:</strong> versi GitHub Pages ini menyimpan data tugas dan file di browser/perangkat yang digunakan (local storage). Agar dosen dapat membuka tugas dari perangkat lain, file tugas perlu diunggah ke repository GitHub dan tautannya ditambahkan, atau website perlu dihubungkan ke layanan database/cloud storage.</div>
+  </section>
+
+  <section id="contact" class="tab">
+    <div class="eyebrow">Let's connect</div><h1 class="page-title">Contact</h1>
+    <p class="sub">Terhubung untuk kolaborasi, diskusi, dan kesempatan profesional.</p>
+    <div class="card" style="margin-top:22px;max-width:650px">
+      <h3>LinkedIn</h3><p>Profil profesional dan informasi pengalaman.</p>
+      <p style="margin-top:14px"><a class="link" href="https://www.linkedin.com/in/riskho-trinovan-892463406/" target="_blank" rel="noopener noreferrer">linkedin.com/in/riskho-trinovan-892463406 ↗</a></p>
+    </div>
+  </section>
+  <div class="footer">© <span id="year"></span> Riskho Trinovan · Personal Portfolio</div>
+</main>
+
+<div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">＋ Tambah Tugas</h2><button class="close" onclick="closeModal()" aria-label="Tutup">×</button></div>
+    <form id="taskForm">
+      <label for="taskTitle">Judul tugas</label><input id="taskTitle" required maxlength="100" placeholder="Contoh: Analisis studi kasus">
+      <label for="taskCourse">Mata kuliah</label><select id="taskCourse" required></select>
+      <label for="taskMeeting">Pertemuan ke-</label><input id="taskMeeting" type="number" min="1" max="40" required placeholder="Contoh: 3">
+      <label for="taskFile">Upload file tugas</label><input id="taskFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.zip">
+      <p class="hint">File disimpan di browser ini. Batas ukuran file 3 MB per tugas untuk menjaga penyimpanan tetap stabil.</p>
+      <label for="taskLink">Atau tautan file (opsional)</label><input id="taskLink" type="url" placeholder="https://...">
+      <label for="taskNote">Keterangan (opsional)</label><textarea id="taskNote" rows="3" maxlength="400" placeholder="Catatan singkat tentang tugas"></textarea>
+      <div class="actions" style="justify-content:flex-end"><button type="button" class="btn outline" onclick="closeModal()">Batal</button><button class="btn dark" type="submit">Simpan Tugas</button></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const courses = [
+  {code:"MKF0101", name:"Pengantar Ekonomi"},
+  {code:"MKF0102", name:"Matematika Ekonomi dan Bisnis"},
+  {code:"MKU0202", name:"Pembuatan Konten"},
+  {code:"MKU0203", name:"Bisnis Terintegrasi"},
+  {code:"MKU0204", name:"Bahasa Inggris 1"},
+  {code:"MPS6101", name:"Pengantar Manajemen"},
+  {code:"MPS6102", name:"Pengantar Akuntansi"},
+  {code:"MPS6103", name:"Komunikasi dan Negosiasi Bisnis"},
+  {code:"MPS6104", name:"Literasi Data dan Teknologi Digital"}
+];
+let selectedCourse = null;
+let tasks = JSON.parse(localStorage.getItem("riskho_portfolio_tasks") || "[]");
+
+function showTab(id){
+  document.querySelectorAll(".tab").forEach(el=>el.classList.toggle("active",el.id===id));
+  document.querySelectorAll(".nav button").forEach(el=>el.classList.toggle("active",el.dataset.tab===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.tab)));
+
+function renderCourses(){
+  const grid=document.getElementById("courseGrid");
+  grid.innerHTML=courses.map((c,i)=>{
+    const count=tasks.filter(t=>t.course===c.code).length;
+    return `<button class="course ${selectedCourse===c.code?"selected":""}" onclick="selectCourse('${c.code}')">
+      <span class="course-code">${String(i+1).padStart(2,"0")} · ${c.code}</span>
+      <span class="course-name">${c.name}</span>
+      <span class="course-count">${count} tugas tersimpan</span>
+    </button>`;
+  }).join("");
+  document.getElementById("taskCourse").innerHTML='<option value="">Pilih mata kuliah</option>'+courses.map(c=>`<option value="${c.code}">${c.code} · ${c.name}</option>`).join("");
+}
+function selectCourse(code){
+  selectedCourse=code;
+  const c=courses.find(x=>x.code===code);
+  document.getElementById("taskHeading").textContent=c?c.name:"Semua Tugas";
+  document.getElementById("taskSub").textContent=c?`${c.code} · Daftar tugas berdasarkan pertemuan`:"Pilih mata kuliah di atas untuk menyaring tugas.";
+  renderCourses();renderTasks();
+}
+function renderTasks(){
+  const list=document.getElementById("taskList");
+  const shown=tasks.filter(t=>!selectedCourse||t.course===selectedCourse).sort((a,b)=>a.meeting-b.meeting);
+  if(!shown.length){list.innerHTML='<div class="empty">Belum ada tugas untuk mata kuliah ini.</div>';return;}
+  list.innerHTML=shown.map(t=>{
+    const c=courses.find(x=>x.code===t.course);
+    const fileAction=t.data?`<button class="btn outline" onclick="downloadTask('${t.id}')">Unduh File</button>`:t.link?`<a class="btn outline" href="${escapeAttr(t.link)}" target="_blank" rel="noopener noreferrer">Buka File ↗</a>`:'';
+    return `<article class="task"><div><h3>${escapeHTML(t.title)}</h3><p>${c?c.name:t.course} · Pertemuan ${t.meeting}${t.fileName?" · "+escapeHTML(t.fileName):""}</p>${t.note?`<p style="margin-top:5px">${escapeHTML(t.note)}</p>`:""}</div><div class="task-actions">${fileAction}<button class="btn outline" onclick="deleteTask('${t.id}')">Hapus</button></div></article>`;
+  }).join("");
+}
+function openModal(){document.getElementById("taskModal").classList.add("show")}
+function closeModal(){document.getElementById("taskModal").classList.remove("show")}
+document.getElementById("taskModal").addEventListener("click",e=>{if(e.target.id==="taskModal")closeModal()});
+document.getElementById("taskForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const file=document.getElementById("taskFile").files[0];
+  if(file&&file.size>3*1024*1024){alert("Ukuran file maksimal 3 MB.");return;}
+  const course=document.getElementById("taskCourse").value;
+  const record={id:Date.now().toString(),title:document.getElementById("taskTitle").value.trim(),course,meeting:Number(document.getElementById("taskMeeting").value),link:document.getElementById("taskLink").value.trim(),note:document.getElementById("taskNote").value.trim(),fileName:file?file.name:"",data:file?await fileToDataURL(file):""};
+  tasks.push(record);
+  try{localStorage.setItem("riskho_portfolio_tasks",JSON.stringify(tasks));}
+  catch(err){tasks.pop();alert("Penyimpanan browser penuh. Coba file yang lebih kecil atau gunakan tautan file.");return;}
+  e.target.reset();closeModal();selectCourse(course);
+});
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+function downloadTask(id){const t=tasks.find(x=>x.id===id);if(!t||!t.data)return;const a=document.createElement("a");a.href=t.data;a.download=t.fileName||"tugas";a.click()}
+function deleteTask(id){if(!confirm("Hapus tugas ini?"))return;tasks=tasks.filter(t=>t.id!==id);localStorage.setItem("riskho_portfolio_tasks",JSON.stringify(tasks));renderCourses();renderTasks()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return escapeHTML(s)}
+document.getElementById("profilePhoto").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert("Pilih file gambar.");return}
+  if(file.size>4*1024*1024){alert("Foto maksimal 4 MB.");return}
+  const reader=new FileReader();reader.onload=()=>{
+    try{localStorage.setItem("riskho_profile_photo",reader.result);showPhoto(reader.result)}
+    catch(err){alert("Penyimpanan browser penuh. Coba foto yang lebih kecil.")}
+  };reader.readAsDataURL(file);
+});
+function showPhoto(src){document.getElementById("portrait").innerHTML=`<img src="${src}" alt="Foto profil Riskho Trinovan">`}
+const savedPhoto=localStorage.getItem("riskho_profile_photo");if(savedPhoto)showPhoto(savedPhoto);
+document.getElementById("year").textContent=new Date().getFullYear();
+renderCourses();renderTasks();
+</script>
+</body>
+</html>
